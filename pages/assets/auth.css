@@ -1,0 +1,137 @@
+/* beck-auth pages by David Beck (built-by-Beck).
+   Restyle by overriding these variables in your own stylesheet. */
+:root {
+  --auth-bg: #f4f6fb;
+  --auth-card: #ffffff;
+  --auth-text: #1f2937;
+  --auth-muted: #6b7280;
+  --auth-border: #d1d5db;
+  --auth-accent: #2563eb;
+  --auth-accent-text: #ffffff;
+  --auth-danger: #b91c1c;
+  --auth-success-bg: #ecfdf5;
+  --auth-success: #065f46;
+  --auth-error-bg: #fef2f2;
+  --auth-radius: 10px;
+  --auth-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --auth-bg: #0f172a;
+    --auth-card: #1e293b;
+    --auth-text: #e5e7eb;
+    --auth-muted: #9ca3af;
+    --auth-border: #334155;
+    --auth-accent: #3b82f6;
+    --auth-danger: #f87171;
+    --auth-success-bg: #064e3b;
+    --auth-success: #a7f3d0;
+    --auth-error-bg: #450a0a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--auth-bg);
+  color: var(--auth-text);
+  font: 16px/1.5 var(--auth-font);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6vh 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--auth-card);
+  border: 1px solid var(--auth-border);
+  border-radius: var(--auth-radius);
+  padding: 32px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.06);
+}
+
+body[data-page="account"] .auth-card { max-width: 640px; }
+
+.auth-brand { margin: 0 0 4px; color: var(--auth-muted); font-weight: 600; letter-spacing: 0.02em; }
+h1 { margin: 0 0 16px; font-size: 1.6rem; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; }
+h3 { margin: 20px 0 8px; font-size: 1rem; }
+
+form { display: grid; gap: 6px; }
+
+label { font-weight: 600; font-size: 0.95rem; margin-top: 8px; }
+
+input[type="email"], input[type="password"], input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--auth-border);
+  border-radius: 8px;
+}
+
+input:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--auth-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.auth-check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+
+button {
+  margin-top: 12px;
+  padding: 11px 16px;
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--auth-accent);
+  color: var(--auth-accent-text);
+}
+button:disabled { opacity: 0.6; cursor: progress; }
+button.auth-secondary { background: transparent; color: var(--auth-accent); border: 1px solid var(--auth-accent); }
+button.auth-danger { background: var(--auth-danger); color: #fff; }
+button.auth-link { background: none; color: var(--auth-accent); padding: 0; margin: 0; text-decoration: underline; font-weight: 400; }
+
+a { color: var(--auth-accent); }
+
+.auth-alt { margin: 14px 0 0; text-align: center; color: var(--auth-muted); }
+.auth-hint { margin: 2px 0 0; color: var(--auth-muted); font-size: 0.875rem; }
+
+.auth-msg { padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; }
+.auth-msg-success { background: var(--auth-success-bg); color: var(--auth-success); }
+.auth-msg-error { background: var(--auth-error-bg); color: var(--auth-danger); }
+.auth-msg-info { background: color-mix(in srgb, var(--auth-accent) 10%, transparent); }
+
+.auth-section { border-top: 1px solid var(--auth-border); padding: 20px 0 4px; }
+.auth-section:first-of-type { border-top: 0; padding-top: 0; }
+.auth-danger-zone h2 { color: var(--auth-danger); }
+
+.auth-dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 8px; }
+.auth-dl dt { color: var(--auth-muted); }
+.auth-dl dd { margin: 0; overflow-wrap: anywhere; }
+
+.auth-codes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 12px;
+  list-style: none;
+  font-family: ui-monospace, Consolas, monospace;
+  border: 1px dashed var(--auth-border);
+  border-radius: 8px;
+}
+
+.auth-sessions { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.auth-sessions li { display: flex; justify-content: space-between; gap: 12px; font-size: 0.925rem; }
+
+img[data-qr] { display: block; background: #fff; padding: 8px; border-radius: 8px; }
+code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+
+[hidden] { display: none !important; }

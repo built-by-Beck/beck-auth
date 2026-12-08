@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Two-factor sign-in</title>
+<link rel="stylesheet" href="assets/auth.css">
+<script src="assets/auth.js" defer></script>
+</head>
+<body data-page="2fa">
+<main class="auth-card">
+<p class="auth-brand" data-app-name></p>
+<h1>Enter your code</h1>
+<p>Open your authenticator app and enter the 6-digit code. Lost your phone? Enter one of your backup codes instead.</p>
+<div class="auth-msg" data-msg role="status" aria-live="polite" hidden></div>
+<form data-form="2fa" novalidate>
+  <label for="code">Code</label>
+  <input id="code" name="code" type="text" inputmode="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="20" required>
+  <button type="submit">Verify</button>
+</form>
+<p class="auth-alt"><a href="login">Start over</a></p>
+</main>
+</body>
+</html>

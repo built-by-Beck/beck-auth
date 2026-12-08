@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reset your password</title>
+<link rel="stylesheet" href="assets/auth.css">
+<script src="assets/auth.js" defer></script>
+</head>
+<body data-page="forgot">
+<main class="auth-card">
+<p class="auth-brand" data-app-name></p>
+<h1>Reset your password</h1>
+<p>Enter your email and we'll send you a link to choose a new password.</p>
+<div class="auth-msg" data-msg role="status" aria-live="polite" hidden></div>
+<form data-form="forgot" novalidate>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="email" required>
+  <button type="submit">Send reset link</button>
+</form>
+<p class="auth-alt"><a href="login">Back to sign in</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Choose a new password</title>
+<link rel="stylesheet" href="assets/auth.css">
+<script src="assets/auth.js" defer></script>
+</head>
+<body data-page="reset">
+<main class="auth-card">
+<p class="auth-brand" data-app-name></p>
+<h1>Choose a new password</h1>
+<div class="auth-msg" data-msg role="status" aria-live="polite" hidden></div>
+<form data-form="reset" novalidate>
+  <label for="password">New password</label>
+  <input id="password" name="password" type="password" autocomplete="new-password" required>
+  <label for="confirm">Confirm new password</label>
+  <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+  <button type="submit">Save new password</button>
+</form>
+<p class="auth-alt"><a href="login">Back to sign in</a></p>
+</main>
+</body>
+</html>

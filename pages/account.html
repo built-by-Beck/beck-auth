@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your account</title>
+<link rel="stylesheet" href="assets/auth.css">
+<script src="assets/auth.js" defer></script>
+</head>
+<body data-page="account">
+<main class="auth-card">
+<p class="auth-brand" data-app-name></p>
+<h1>Your account</h1>
+<div class="auth-msg" data-msg role="status" aria-live="polite" hidden></div>
+<section class="auth-section">
+  <h2>Profile</h2>
+  <dl class="auth-dl">
+    <dt>Email</dt><dd data-field="email"></dd>
+    <dt>Status</dt><dd data-field="verified"></dd>
+    <dt>Role</dt><dd data-field="role"></dd>
+    <dt>Member since</dt><dd data-field="created"></dd>
+  </dl>
+  <button type="button" class="auth-secondary" data-action="logout">Sign out</button>
+</section>
+
+<section class="auth-section">
+  <h2>Change password</h2>
+  <form data-form="change-password" novalidate>
+    <input type="text" name="username" autocomplete="username" hidden data-field-value="email">
+    <label for="cp-current">Current password</label>
+    <input id="cp-current" name="currentPassword" type="password" autocomplete="current-password" required>
+    <label for="cp-new">New password</label>
+    <input id="cp-new" name="newPassword" type="password" autocomplete="new-password" required>
+    <button type="submit">Change password</button>
+  </form>
+  <p class="auth-hint">Changing your password signs out your other devices.</p>
+</section>
+
+<section class="auth-section" data-needs-email>
+  <h2>Change email</h2>
+  <form data-form="change-email" novalidate>
+    <label for="ce-email">New email</label>
+    <input id="ce-email" name="newEmail" type="email" autocomplete="email" required>
+    <label for="ce-password">Current password</label>
+    <input id="ce-password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Send confirmation link</button>
+  </form>
+</section>
+
+<section class="auth-section">
+  <h2>Two-factor sign-in</h2>
+  <div data-2fa-off hidden>
+    <p>Add a second step to signing in using an authenticator app (Google Authenticator, Authy, 1Password and others).</p>
+    <button type="button" data-action="2fa-setup">Set up two-factor sign-in</button>
+    <div data-2fa-setup hidden>
+      <p>1. Scan this QR code with your authenticator app:</p>
+      <img data-qr alt="QR code for your authenticator app" width="220" height="220">
+      <p class="auth-hint">Can't scan it? Enter this key instead: <code data-secret></code></p>
+      <form data-form="2fa-enable" novalidate>
+        <label for="enable-code">2. Enter the 6-digit code from the app</label>
+        <input id="enable-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
+        <button type="submit">Turn on</button>
+      </form>
+    </div>
+  </div>
+  <div data-2fa-on hidden>
+    <p><strong>On.</strong> You'll be asked for a code when you sign in.</p>
+    <div data-backup-codes hidden>
+      <p><strong>Save these backup codes now.</strong> Each one works once if you lose your phone. They won't be shown again.</p>
+      <ul class="auth-codes" data-backup-list></ul>
+    </div>
+    <form data-form="2fa-codes" novalidate>
+      <h3>New backup codes</h3>
+      <label for="bc-password">Password</label>
+      <input id="bc-password" name="password" type="password" autocomplete="current-password" required>
+      <label for="bc-code">Code from your app</label>
+      <input id="bc-code" name="code" type="text" autocomplete="one-time-code" required>
+      <button type="submit" class="auth-secondary">Make new backup codes</button>
+    </form>
+    <form data-form="2fa-disable" novalidate>
+      <h3>Turn off two-factor sign-in</h3>
+      <label for="d2-password">Password</label>
+      <input id="d2-password" name="password" type="password" autocomplete="current-password" required>
+      <label for="d2-code">Code from your app</label>
+      <input id="d2-code" name="code" type="text" autocomplete="one-time-code" required>
+      <button type="submit" class="auth-danger">Turn off</button>
+    </form>
+  </div>
+</section>
+
+<section class="auth-section">
+  <h2>Where you're signed in</h2>
+  <ul class="auth-sessions" data-sessions></ul>
+  <button type="button" class="auth-secondary" data-action="logout-others">Sign out all other devices</button>
+</section>
+
+<section class="auth-section">
+  <h2>Your data</h2>
+  <p>Download a copy of everything we store about your account.</p>
+  <button type="button" class="auth-secondary" data-action="export">Download my data</button>
+</section>
+
+<section class="auth-section auth-danger-zone">
+  <h2>Delete account</h2>
+  <p>This permanently deletes your account and all its data. It can't be undone.</p>
+  <form data-form="delete" novalidate>
+    <label for="del-password">Password</label>
+    <input id="del-password" name="password" type="password" autocomplete="current-password" required>
+    <div data-2fa-on hidden>
+      <label for="del-code">Code from your app</label>
+      <input id="del-code" name="code" type="text" autocomplete="one-time-code">
+    </div>
+    <label class="auth-check"><input name="confirm" type="checkbox" required> I understand this can't be undone</label>
+    <button type="submit" class="auth-danger">Delete my account</button>
+  </form>
+</section>
+</main>
+</body>
+</html>

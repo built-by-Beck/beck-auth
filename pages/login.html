@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in</title>
+<link rel="stylesheet" href="assets/auth.css">
+<script src="assets/auth.js" defer></script>
+</head>
+<body data-page="login">
+<main class="auth-card">
+<p class="auth-brand" data-app-name></p>
+<h1>Sign in</h1>
+<div class="auth-msg" data-msg role="status" aria-live="polite" hidden></div>
+<form data-form="login" novalidate>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="username" required>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <label class="auth-check"><input name="remember" type="checkbox"> Keep me signed in on this device</label>
+  <button type="submit">Sign in</button>
+</form>
+<button type="button" class="auth-link" data-resend hidden>Resend confirmation email</button>
+<p class="auth-alt"><a href="forgot">Forgot your password?</a></p>
+<p class="auth-alt">New here? <a href="signup" data-keep-next>Create an account</a></p>
+</main>
+</body>
+</html>
