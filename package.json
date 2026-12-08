@@ -1,0 +1,79 @@
+{
+  "name": "beck-auth",
+  "version": "0.1.0",
+  "description": "Drop-in, secure member accounts for any Express + TypeScript site: signup, login, email verification, password reset, 2FA, roles, sessions, data export and account deletion.",
+  "author": "David Beck (built-by-Beck) <davidbeck@richofferrorcoins.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "pages"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "example": "tsx examples/basic/server.ts",
+    "make-admin": "tsx scripts/make-admin.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "auth",
+    "authentication",
+    "express",
+    "typescript",
+    "2fa",
+    "totp",
+    "sessions",
+    "login"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/built-by-Beck/beck-auth"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.4",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/supertest": "^7.2.1",
+    "better-sqlite3": "^13.2.0",
+    "helmet": "^8.3.1",
+    "pg": "^8.23.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "better-sqlite3": ">=11",
+    "pg": ">=8"
+  },
+  "peerDependenciesMeta": {
+    "better-sqlite3": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    }
+  }
+}
