@@ -37,7 +37,7 @@ test that proves it.
 ## Quick start
 
 ```bash
-npm install beck-auth express better-sqlite3   # or: pg instead of better-sqlite3
+npm install beck-auth express better-sqlite3   # or: pg instead of better-sqlite3  (Node 22+)
 ```
 
 ```ts
@@ -175,7 +175,7 @@ TEST_DATABASE_URL=postgres://... npm test           # also runs the Postgres sto
 The suite covers the full flows over real HTTP: signup → verify → login, password
 reset, 2FA with replay protection, rate limiting, CSRF, cookie flags, session
 revocation, export, deletion and roles. CI runs it on every push against
-Node 20 and 22, with a real Postgres database.
+Node 22 and 24, with a real Postgres database.
 
 ## Project layout
 
